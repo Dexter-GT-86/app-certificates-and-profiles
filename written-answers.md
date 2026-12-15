@@ -10,7 +10,7 @@ The reason why this release fails is combining rollback and schema in the same p
 
 ## 2. Stale write into a 60-second certificate cache
 
-_(candidate answer — write here)_
+Reducing the TTL from 60s to 5s will not fix the problem, since the duration does not affect the logic error in the system. To redesign it, we need to assign an epoch number to each cached value, and the number must be monotonically increasing, so once a read starts after B's revocation completes, the system will see that the version number does not match and re-read from the source. Or we can simply abandon caching in the system.
 
 ## 3. Retry amplification on `A /report → B` and keeping unrelated endpoints alive
 
