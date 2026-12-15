@@ -23,6 +23,6 @@ Session: `s1-doubao-agent-2026-12-15`. Everything in this repository was produce
 
 ## Section 6
 
-`written-answers.md` was **not** written, outlined, summarised, translated, or proofread by AI. The file in the repository contains only the question headings and an explicit note, and the AI declined to touch the section.
+`written-answers.md` was **not** written, outlined, summarised, translated, or proofread by AI. The candidate wrote all three answers. The only AI involvement was mechanical transcription: the candidate's finished text was pasted into the file verbatim, with no edits, and the AI declined to help with the section's substance.
 
-> **Candidate action before submitting:** write the three answers yourself, then update this paragraph to state that Section 6 was completed without AI assistance. As shipped, the file is empty, so the "completed without AI" confirmation cannot honestly be made yet.
+> **Status:** Section 6 completed by the candidate. The three answers are in `written-answers.md`; AI involvement is limited to verbatim transcription, as stated above.

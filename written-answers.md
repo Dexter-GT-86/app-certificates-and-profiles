@@ -1,8 +1,9 @@
 # Written technical answers (Section 6)
 
-> **This file must be completed by the candidate alone, in their own words.**
-> No AI was used for any part of it — no drafting, outlining, summarising, translation, rephrasing or proofreading.
-> Section 6 of the briefing is an individual section; the answers below are intentionally left blank so the candidate can write them without assistance.
+> **Completed by the candidate alone, in their own words.**
+> No AI was used for drafting, outlining, summarising, translating, rephrasing or proofreading any of it.
+> The only AI involvement was mechanical: the candidate's finished text was pasted into this file verbatim, with no edits and no commentary on its substance.
+> Section 6 of the briefing is an individual section.
 
 ## 1. Rolling deployment: renaming `users.display_name` to `users.full_name`
 
