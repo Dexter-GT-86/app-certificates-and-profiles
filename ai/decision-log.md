@@ -32,7 +32,7 @@ Session: `s1` (turn ~14, stack proposal). Commit: `bb9844c`.
 
 **Why this matters for the submission.** The scenario suite could not have caught either bug: `verify.js` calls the API directly and never renders the UI. The browser observation is the only evidence that the *screens* work, which is why I kept it in the loop.
 
-Session: `s1` (browser observation turns). Commit: `FIXCOMMIT`.
+Session: `s1` (browser observation turns). Commit: `ed7b37d`.
 
 ---
 
