@@ -250,11 +250,26 @@ function seedDemo(db, args) {
     const grace = getOrCreateLearner(db, west.id, 'Grace Wu', 'grace.wu@west.test');
     const noah = getOrCreateLearner(db, west.id, 'Noah Patel', 'noah.patel@west.test');
     const ivy = getOrCreateLearner(db, west.id, 'Ivy Chen', 'ivy.chen@west.test');
+    const nora = getOrCreateLearner(db, west.id, 'Nora Diaz', 'nora.diaz@west.test');
 
-    getOrCreateEnrollment(db, west.id, westSafety, alexWest, 'completed');
+    const alexWestEnrollment = getOrCreateEnrollment(db, west.id, westSafety, alexWest, 'completed');
     const graceEnrollment = getOrCreateEnrollment(db, west.id, westSafety, grace, 'completed');
+    getOrCreateEnrollment(db, west.id, westSafety, nora, 'completed');
     getOrCreateEnrollment(db, west.id, westSafety, noah, 'incomplete');
     getOrCreateEnrollment(db, west.id, westIncident, ivy, 'completed');
+
+    // West also has a certified "Alex Lee": the same display name as East's
+    // uncertified learner, which makes tenant isolation observable in the UI.
+    addCertificate(db, {
+      tenantId: west.id,
+      timezone: west.tz,
+      enrollmentId: alexWestEnrollment,
+      courseId: westSafety,
+      learnerId: alexWest,
+      issuedAt: '2025-12-20T03:00:00.000Z',
+      actorId: 'adm_bob',
+      operationId: 'op_seed_west',
+    });
 
     addCertificate(db, {
       tenantId: west.id,

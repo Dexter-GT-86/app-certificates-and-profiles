@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node scripts/start.js",
-    "build:web": "vite build --logLevel warn",
+    "build:web": "vite build --config web/vite.config.js --logLevel warn",
     "serve": "node server/index.js",
     "seed": "node scripts/seed.js",
     "seed:big": "node scripts/seed.js --tenant east --certificates 100000",
