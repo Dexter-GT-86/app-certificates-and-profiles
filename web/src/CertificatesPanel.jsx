@@ -36,7 +36,10 @@ export default function CertificatesPanel({ actor, refreshKey, onCertificateChan
     const requestId = latestRequest.current + 1;
     latestRequest.current = requestId;
     setState((prev) => ({ ...prev, status: 'loading', error: null }));
-    getJSON(certificateQuery({ search, sort, dir, page }), { token: actor.token, signal: controller.signal })
+    getJSON(`/certificates?${certificateQuery({ search, sort, dir, page })}`, {
+      token: actor.token,
+      signal: controller.signal,
+    })
       .then((data) => {
         if (latestRequest.current !== requestId) return;
         setState({ status: 'ready', data, error: null });
@@ -85,7 +88,8 @@ export default function CertificatesPanel({ actor, refreshKey, onCertificateChan
       <div className="toolbar">
         <div className="search-wrap">
           <input
-            type="search"
+            type="text"
+            role="searchbox"
             aria-label="Search by learner name or serial number"
             placeholder="Search learner name or serial number…"
             value={searchInput}

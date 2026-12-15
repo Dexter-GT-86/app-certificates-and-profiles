@@ -86,7 +86,7 @@ export default function App() {
 
       {actor ? (
         <main className="layout">
-          <BulkIssuePanel actor={actor} onIssued={handleChanged} />
+          <BulkIssuePanel actor={actor} refreshKey={refreshKey} onIssued={handleChanged} />
           <CertificatesPanel actor={actor} refreshKey={refreshKey} onCertificateChanged={handleChanged} />
         </main>
       ) : (

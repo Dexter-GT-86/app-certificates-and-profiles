@@ -18,7 +18,7 @@ const REASON_LABEL = {
   insert_failed: 'database rejected the certificate',
 };
 
-export default function BulkIssuePanel({ actor, onIssued }) {
+export default function BulkIssuePanel({ actor, refreshKey, onIssued }) {
   const [courses, setCourses] = useState({ status: 'loading', items: [], error: null });
   const [courseId, setCourseId] = useState('');
   const [idempotencyKey, setIdempotencyKey] = useState(newKey);
@@ -42,6 +42,13 @@ export default function BulkIssuePanel({ actor, onIssued }) {
     loadCourses();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [actor.token]);
+
+  // Eligibility changes when a certificate elsewhere is issued or revoked; keep
+  // the counts on this panel honest without discarding the last operation result.
+  useEffect(() => {
+    if (refreshKey > 0) loadCourses();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [refreshKey]);
 
   const selected = courses.items.find((c) => String(c.id) === String(courseId)) || null;
   const busy = run.status === 'running';

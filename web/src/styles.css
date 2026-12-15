@@ -31,7 +31,7 @@ h1 { font-size: 18px; }
 h2 { font-size: 15px; }
 h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
 
-.app { max-width: 1180px; margin: 0 auto; padding: 24px 24px 48px; }
+.app { max-width: 1180px; margin: 0 auto; padding: 24px 24px 48px; overflow-x: hidden; }
 
 .topbar {
   display: flex;
@@ -69,9 +69,10 @@ h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: 
 }
 .chip-sep { opacity: 0.4; }
 
-.layout { display: grid; gap: 20px; }
+.layout { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
 
 .panel {
+  min-width: 0;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -144,7 +145,8 @@ select:disabled, input:disabled { background: #f3f5f8; color: var(--ink-soft); }
 }
 .export-wrap { display: flex; align-items: center; gap: 10px; }
 
-.table-wrap { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.table-wrap { border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+.data-table { min-width: 640px; }
 .data-table { width: 100%; border-collapse: collapse; }
 .data-table th, .data-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
 .data-table thead th {
