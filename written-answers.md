@@ -14,4 +14,7 @@ Reducing the TTL from 60s to 5s will not fix the problem, since the duration doe
 
 ## 3. Retry amplification on `A /report → B` and keeping unrelated endpoints alive
 
-_(candidate answer — write here)_
+The reason why the system fails is that 50 workers and a 100 ms timeout can never handle 1,000 rps. When B gets slow, one request occupies a worker for 400 ms (because of 4 attempts and each attempt takes the full 100 ms), so the capacity drops from 2,500 rps to 125 rps, while the traffic is still 1,000 rps. The queue then grows at about 875 rps, which makes the latency unbounded.
+Then the /report requests hold all the workers. Since the other endpoints share the same pool, they cannot even queue, and the health check times out too. The instance is removed and restarted, and the rest instances take more traffic, which makes the cascade.
+The retries make it much worse. On A's side the service time is multiplied by 4, and on B's side the load is multiplied by 4 (1,000 rps becomes 4,000 rps, sent to a system that already needs 2 seconds for one request). And a timeout means the other side is already overloaded, so the retry is most harmful exactly when it is most active. Last, the system becomes a metastable failure, which cannot recover by itself even after the pressure is gone.
+To avoid it, we should not try to make /report faster. Instead, we should keep the failure of /report inside itself and not let it affect other endpoints.（it is 1 hr already, don't have time to wirte more...）
