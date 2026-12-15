@@ -6,7 +6,7 @@
 
 ## 1. Rolling deployment: renaming `users.display_name` to `users.full_name`
 
-_(candidate answer — write here)_
+The reason why this release fails is combining rollback and schema in the same process, while the proposed users.full_name is introduced. Two versions of the app remain at the same time, and if we drop users.display_name, the old version can no longer find it, which causes an error (because the deleted data cannot be found). To avoid it, we should split the read and write steps into a certain order. First of all, add a new users.full_name column in the database, which can contain null, and the application does nothing. Then allow writing to both columns, reading only from the old column. Next, fill the new column from the old column while the value in the new column is null. After that, read from the new column. Last, drop the old column.
 
 ## 2. Stale write into a 60-second certificate cache
 
