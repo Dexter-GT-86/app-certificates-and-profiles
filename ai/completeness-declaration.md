@@ -17,9 +17,12 @@ Session: `s1-doubao-agent-2026-12-15`. Everything in this repository was produce
 2. **No wall-clock timestamps in the trace.** The client records turn order but not times. The session window in `ai/session-index.csv` is therefore derived: bounded below by the creation time of the agent workspace and above by the final commit time, with `git log --date=iso-local` providing the intermediate anchors (14:44:04 and 14:47:05 +08:00). I did not invent per-turn timestamps.
 3. **No model identifier in the trace.** The client does not expose one to the session, so `ai/session-index.csv` says so rather than guessing.
 4. **Tool output is complete but not byte-perfect for binary results.** Binary outputs (PNG screenshots) appear in the trace as observations/short metadata, not as payloads; the files themselves are in `ai/evidence/`. The 115 KB briefing PDF appears as its extracted text.
-5. **No inline autocomplete was used.** There was no IDE, no Copilot-style completion, and no second chat window, so there is nothing to disclose as "non-exportable autocomplete". Prompt-and-response history is entirely inside this one session.
-6. **No credentials or third-party data to redact.** The demo tokens are seeded test values created for this exercise (`tok_east_alice`, `tok_west_bob`); no real secrets, no personal data beyond invented demo names.
+5. **The export is a snapshot.** `ai/sessions/*.jsonl` was regenerated at the end of the documentation audit and covers turns 1–220 of the same session. The export is always a snapshot: the commit that stores it, and anything after it, cannot be inside it; `scripts/export-ai-session.js` regenerates the export from the live run trace if a reviewer wants the tail. `ai/commit-timeline.md` maps every commit to its turns so the gap is explained rather than silent.
+6. **No inline autocomplete was used.** There was no IDE, no Copilot-style completion, and no second chat window, so there is nothing to disclose as "non-exportable autocomplete". Prompt-and-response history is entirely inside this one session.
+7. **No credentials or third-party data to redact.** The demo tokens are seeded test values created for this exercise (`tok_east_alice`, `tok_west_bob`); no real secrets, no personal data beyond invented demo names.
 
 ## Section 6
 
-`written-answers.md` was **not** written, outlined, summarised, translated, or proofread by AI. The file in the repository contains only the question headings and an explicit note; the answers are the candidate's own, written without assistance.
+`written-answers.md` was **not** written, outlined, summarised, translated, or proofread by AI. The file in the repository contains only the question headings and an explicit note, and the AI declined to touch the section.
+
+> **Candidate action before submitting:** write the three answers yourself, then update this paragraph to state that Section 6 was completed without AI assistance. As shipped, the file is empty, so the "completed without AI" confirmation cannot honestly be made yet.

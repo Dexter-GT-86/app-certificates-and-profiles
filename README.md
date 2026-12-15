@@ -180,6 +180,8 @@ Honest list of what is weak or missing:
 - `ai/completeness-declaration.md` — tools used, export limitations, Section 6 confirmation.
 - `AGENTS.md` — the instructions I gave the AI while building this.
 - `written-answers.md` — Section 6. **Written by me without AI assistance**; the file in the repo is an empty template on purpose.
+- `ai/commit-timeline.md` — every commit mapped to the transcript turns and the verification behind it (closes the "unexplained gap" the brief warns about).
+- `docs/requirements-traceability.md` — the brief, requirement by requirement, with where each one is satisfied and what is still outstanding.
 - `ai/tool-action-evidence/run-trace.jsonl` — the raw run trace the transcript was rendered from (tool-action evidence; see the completeness declaration for exactly what was and was not recordable).
 
 ## 9. Repository layout
